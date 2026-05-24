@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrushStrokes - Music Release Campaign Case Study</title>
+  <meta name="description" content="A web-first marketing case study for the BrushStrokes independent music release campaign by Corbin Hoats.">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --ink: #070707;
+      --text: #1d1f23;
+      --muted: #6a6f77;
+      --faint: #f5f6f8;
+      --paper: #ffffff;
+      --line: #dfe3e8;
+      --accent: #005bff;
+      --accent-soft: rgba(0, 91, 255, 0.08);
+      --max: 1180px;
+      --narrow: 760px;
+      --font-sans: Inter, "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .wrap {
+      width: min(100% - 48px, var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      padding: 88px 0 78px;
+      border-top: 5px solid var(--accent);
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(0, 91, 255, 0.035), rgba(255, 255, 255, 0) 38%),
+        var(--paper);
+    }
+
+    .hero-inner {
+      display: grid;
+      gap: 28px;
+      max-width: 1040px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 980px;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 76px;
+      font-weight: 700;
+      line-height: 0.96;
+    }
+
+    .subhead {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.45;
+    }
+
+    .hero-stats {
+      margin-top: 10px;
+      padding: 24px 0 0;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.32;
+    }
+
+    .hero-stats strong {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    main {
+      padding: 28px 0 0;
+    }
+
+    .section {
+      padding: 92px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-of-type {
+      border-bottom: 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 4px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+
+    .section-head::before {
+      content: "";
+      width: 4px;
+      height: 56px;
+      background: var(--accent);
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .section-title {
+      grid-column: 2;
+    }
+
+    .section-title h2 {
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.04;
+    }
+
+    .section-title p {
+      max-width: 720px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .lead-copy {
+      max-width: var(--narrow);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1.62;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stat-card,
+    .phase,
+    .artifact,
+    .claim,
+    .signal,
+    .playlist-row {
+      border-top: 2px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .stat-card b,
+    .claim b,
+    .signal b {
+      display: block;
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.08;
+    }
+
+    .stat-card span,
+    .claim span,
+    .signal span,
+    .artifact span,
+    .phase span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .filmstrip {
+      margin-top: 62px;
+    }
+
+    .filmstrip-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .filmstrip a,
+    .proof-link {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .filmstrip img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--faint);
+    }
+
+    .caption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .open-full {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .strategy-layout,
+    .execution-layout,
+    .results-lead,
+    .learning-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+      gap: 72px;
+      align-items: start;
+    }
+
+    .thesis,
+    .insight-lead {
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.14;
+    }
+
+    .support-copy,
+    .diagnosis-copy,
+    .insight-copy {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .role-table,
+    .ops-flow,
+    .playlist-table {
+      border-top: 1px solid var(--ink);
+    }
+
+    .role-row,
+    .ops-step {
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr);
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .role-row b,
+    .ops-step b,
+    .phase b,
+    .artifact b,
+    .budget-list b {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .role-row span,
+    .ops-step span,
+    .budget-list span {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .framework {
+      margin-top: 54px;
+    }
+
+    .module-title {
+      display: grid;
+      grid-template-columns: minmax(180px, 0.55fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      padding-top: 24px;
+      border-top: 1px solid var(--ink);
+    }
+
+    .module-title h3,
+    .content-block h3,
+    .proof-title {
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .module-title p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .phase-grid,
+    .artifact-grid,
+    .claim-grid,
+    .signal-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .phase-grid {
+      margin-top: 28px;
+    }
+
+    .phase strong,
+    .ops-step strong,
+    .artifact strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.22;
+    }
+
+    .stack {
+      display: grid;
+      gap: 32px;
+    }
+
+    .content-block {
+      padding-top: 24px;
+      border-top: 1px solid var(--ink);
+    }
+
+    .content-block p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .budget-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .budget-list b {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 16px;
+      text-transform: none;
+    }
+
+    .ops-panel,
+    .artifact-panel {
+      padding-top: 24px;
+      border-top: 1px solid var(--ink);
+    }
+
+    .ops-panel h3,
+    .artifact-panel h3 {
+      margin-bottom: 20px;
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .ops-step {
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .artifact-panel {
+      margin-top: 46px;
+    }
+
+    .artifact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+
+    .results-lead {
+      align-items: center;
+    }
+
+    .big-number {
+      color: var(--accent);
+      font-family: var(--font-serif);
+      font-size: 88px;
+      font-weight: 700;
+      line-height: 0.92;
+    }
+
+    .big-number-copy {
+      margin-top: 18px;
+      max-width: 500px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.58;
+    }
+
+    .claim-grid {
+      margin-top: 34px;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 52px;
+    }
+
+    .proof-grid.wide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .proof-card {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+    }
+
+    .image-frame {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--faint);
+    }
+
+    .image-frame img {
+      width: 100%;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .spotify-stats img {
+      aspect-ratio: 1887 / 323;
+    }
+
+    .spotify-curve img {
+      aspect-ratio: 1712 / 609;
+    }
+
+    .spotify-songs img {
+      aspect-ratio: 1745 / 638;
+    }
+
+    .tiktok-overview img,
+    .tiktok-posts img {
+      aspect-ratio: 1920 / 884;
+    }
+
+    .instagram-proof img {
+      aspect-ratio: 1179 / 2397;
+      max-height: 780px;
+      object-fit: contain;
+      background: #090d12;
+    }
+
+    .results-proof {
+      margin-top: 78px;
+    }
+
+    .proof-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--ink);
+    }
+
+    .proof-section-title h3 {
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .proof-section-title p {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .pivot-panel,
+    .refinement {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--ink);
+    }
+
+    .pivot-panel h3,
+    .refinement h3 {
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .pivot-panel p,
+    .refinement p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .playlist-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px 150px;
+      gap: 18px;
+      align-items: baseline;
+      border-top: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+
+    .playlist-row b {
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .playlist-row span {
+      color: var(--muted);
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .learning-proof {
+      margin-top: 64px;
+    }
+
+    .learning-proof .proof-grid {
+      grid-template-columns: 0.78fr 1.22fr;
+      align-items: start;
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      padding: 46px 0 58px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .site-footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .site-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: inherit;
+    }
+
+    @media (max-width: 980px) {
+      body {
+        font-size: 16px;
+      }
+
+      .hero {
+        padding: 72px 0 64px;
+      }
+
+      .hero h1 {
+        font-size: 56px;
+      }
+
+      .hero-stats {
+        font-size: 21px;
+      }
+
+      .section {
+        padding: 74px 0;
+      }
+
+      .section-head,
+      .intro-grid,
+      .strategy-layout,
+      .execution-layout,
+      .results-lead,
+      .learning-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .section-head::before {
+        grid-column: 1;
+      }
+
+      .section-title {
+        grid-column: 1;
+      }
+
+      .stat-grid,
+      .phase-grid,
+      .claim-grid,
+      .signal-strip,
+      .proof-grid,
+      .learning-proof .proof-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filmstrip-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .big-number {
+        font-size: 70px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 32px, var(--max));
+      }
+
+      .hero {
+        padding: 56px 0 48px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+        line-height: 1.04;
+      }
+
+      .subhead {
+        font-size: 17px;
+      }
+
+      .hero-stats {
+        font-size: 19px;
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      .section-head {
+        margin-bottom: 30px;
+      }
+
+      .section-title h2 {
+        font-size: 34px;
+      }
+
+      .lead-copy {
+        font-size: 17px;
+      }
+
+      .filmstrip-row,
+      .budget-list,
+      .artifact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .role-row,
+      .module-title,
+      .ops-step {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .big-number {
+        font-size: 52px;
+      }
+
+      .proof-section-title {
+        display: grid;
+      }
+
+      .playlist-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .playlist-row span {
+        text-align: left;
+      }
+
+      .site-footer .wrap {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <p class="label">Corbin Hoats Marketing Portfolio</p>
+      <h1>BrushStrokes - Music Release Campaign Case Study</h1>
+      <p class="subhead">Content &amp; marketing operation for an independent release project · Dec 2025 - Apr 2026</p>
+      <p class="hero-stats"><strong>+13,169%</strong> Spotify monthly-listener growth · <strong>12,703</strong> Instagram accounts reached · <strong>65K</strong> TikTok views · <strong>~$3K</strong> across 3 single campaigns.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="context">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title">
+            <h2>Context</h2>
+            <p>A release campaign built from near-zero audience into measurable streaming and social traction.</p>
+          </div>
+        </div>
+
+        <div class="intro-grid">
+          <p class="lead-copy">BrushStrokes is an independent music release project I ran as creative director and marketing operator. When the active campaign began, the project had a near-zero audience - under 30 monthly Spotify listeners and minimal social presence. My job was to build a repeatable release-and-promotion system and grow real audience across streaming and social, on a modest independent budget. Over roughly four months I ran the content, paid social, playlist outreach, analytics, and creative-production direction end to end.</p>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <b>Feb - Apr 2026</b>
+              <span>Paid push concentrated Feb through early Apr; results burst late Mar into Apr.</span>
+            </div>
+            <div class="stat-card">
+              <b>3 singles</b>
+              <span>Waterfall EP rollout - Lover (Dec), Sirens (Jan), Don't Mind (Mar).</span>
+            </div>
+            <div class="stat-card">
+              <b>65K TikTok views</b>
+              <span>+10,995% over the campaign; top post 15K.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filmstrip">
+          <div class="filmstrip-row">
+            <a href="case-study-assets/creative-01.jpg" target="_blank" rel="noopener" aria-label="Open full-size colorful fluid campaign visual">
+              <img src="case-study-assets/creative-01.jpg" alt="BrushStrokes colorful fluid campaign visual" loading="lazy" decoding="async">
+            </a>
+            <a href="case-study-assets/creative-02.jpg" target="_blank" rel="noopener" aria-label="Open full-size monochrome graphic campaign visual">
+              <img src="case-study-assets/creative-02.jpg" alt="BrushStrokes monochrome graphic campaign visual" loading="lazy" decoding="async">
+            </a>
+            <a href="case-study-assets/creative-03.jpg" target="_blank" rel="noopener" aria-label="Open full-size pop lettering campaign visual">
+              <img src="case-study-assets/creative-03.jpg" alt="BrushStrokes pop lettering campaign visual" loading="lazy" decoding="async">
+            </a>
+          </div>
+          <p class="caption">Selected campaign visuals - directed and produced in Grok and CapCut from the project's source artwork. Motion: <a href="https://www.tiktok.com/@wearebrushstrokes?is_from_webapp=1&amp;sender_device=pc">tiktok.com/@wearebrushstrokes</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="strategy">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title">
+            <h2>Strategy</h2>
+            <p>Organic-first, paid-as-amplifier, repeatable per-release system.</p>
+          </div>
+        </div>
+
+        <div class="strategy-layout">
+          <div>
+            <p class="thesis">The core thesis: make each platform do one job, then repeat the operating loop per release.</p>
+            <p class="support-copy">The campaign was designed around discovery, identity, playlist leverage, and streaming retention rather than one-off posting. The point was a system I could run, measure, and improve across releases.</p>
+          </div>
+
+          <div>
+            <div class="role-table" aria-label="Platform roles breakdown">
+              <div class="role-row">
+                <b>TikTok</b>
+                <span>Discovery engine for short-form visual/music content.</span>
+              </div>
+              <div class="role-row">
+                <b>Instagram</b>
+                <span>Identity layer for Reels, campaign visuals, and audience familiarity.</span>
+              </div>
+              <div class="role-row">
+                <b>Facebook</b>
+                <span>Support channel for paid social distribution.</span>
+              </div>
+              <div class="role-row">
+                <b>YouTube</b>
+                <span>Long-form home for visualizers and lyric videos.</span>
+              </div>
+              <div class="role-row">
+                <b>Spotify</b>
+                <span>Long-term growth target: listeners, streams, saves, playlists, and followers.</span>
+              </div>
+            </div>
+
+            <div class="framework">
+              <div class="module-title">
+                <h3>10-15 day repeatable promo framework</h3>
+                <p>Each release moved through a controlled loop: prepare the creative system, amplify only after signal, then use analytics to reset the next push.</p>
+              </div>
+              <div class="phase-grid">
+                <div class="phase">
+                  <b>Phase 1</b>
+                  <strong>Asset and channel setup</strong>
+                  <span>Creative direction, platform-native content, smart links, and launch routing.</span>
+                </div>
+                <div class="phase">
+                  <b>Phase 2</b>
+                  <strong>Paid and organic amplification</strong>
+                  <span>Traffic-objective ads, short-form posting, and playlist outreach.</span>
+                </div>
+                <div class="phase">
+                  <b>Phase 3</b>
+                  <strong>Measurement and reset</strong>
+                  <span>Read reach, clicks, follows, streams, saves, and placement quality before the next release.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="execution">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title">
+            <h2>Execution</h2>
+            <p>A campaign operating system: brand direction, release cadence, paid amplification, and playlist-channel execution.</p>
+          </div>
+        </div>
+
+        <div class="execution-layout">
+          <div class="stack">
+            <div class="content-block">
+              <h3>Brand and release governance</h3>
+              <p>Built the operating documents behind the campaign: brand identity, platform roles, monthly release cadence, paid-media rules, and a 10-15 day social promo framework for each release.</p>
+            </div>
+
+            <div class="content-block">
+              <h3>Creative production workflow</h3>
+              <p>I sourced, directed, edited, and deployed the visual content across platforms - built on the visual artist's source paintings - using AI generation tools, CapCut editing, and coordinated Fiverr specialists for visualizers and lyric videos.</p>
+            </div>
+
+            <div class="content-block">
+              <h3>Paid media and budget control</h3>
+              <p>Managed ~$3,000 across paid social, playlist promotion, and creative production across 3 single campaigns (heaviest push: Sirens and Don't Mind, Feb-Mar), including Fiverr creative production at $938.28.</p>
+              <div class="budget-list">
+                <div><b>~$1,000</b><span>Meta ads</span></div>
+                <div><b>~$600</b><span>TikTok ads</span></div>
+                <div><b>~$200-250</b><span>SubmitHub</span></div>
+                <div><b>~$300</b><span>Playlist Grow</span></div>
+                <div><b>$938.28</b><span>Fiverr creative production</span></div>
+                <div><b>20+ playlists</b><span>Listener playlist placements</span></div>
+              </div>
+            </div>
+
+            <div class="content-block">
+              <h3>Playlist and placement sourcing</h3>
+              <p>After social/ad traffic showed weak streaming conversion, shifted emphasis to playlist pitching. The campaign secured 8 SubmitHub approvals/shared placements, broader Playlist Grow volume, 2+ YouTube playlist placements, and a Latin American music blog write-up.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="ops-panel">
+              <h3>Campaign Operating System</h3>
+              <div class="ops-flow">
+                <div class="ops-step">
+                  <b>01</b>
+                  <div><strong>Define the brand</strong><span>Anonymous multi-sensory identity, visual rules, content pillars, and tone.</span></div>
+                </div>
+                <div class="ops-step">
+                  <b>02</b>
+                  <div><strong>Run the release loop</strong><span>Monthly singles, platform-native assets, smart links, and a 10-15 day promo arc.</span></div>
+                </div>
+                <div class="ops-step">
+                  <b>03</b>
+                  <div><strong>Amplify on signal</strong><span>Traffic-objective ads used for familiarity and recall, not as the main growth engine.</span></div>
+                </div>
+                <div class="ops-step">
+                  <b>04</b>
+                  <div><strong>Diagnose conversion</strong><span>Healthy reach and clicks were compared against weak streaming lift.</span></div>
+                </div>
+                <div class="ops-step">
+                  <b>05</b>
+                  <div><strong>Pivot to placements</strong><span>SubmitHub quality tier plus Playlist Grow volume moved the streaming numbers.</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="artifact-panel">
+              <h3>Strategy Artifacts Created</h3>
+              <div class="artifact-grid">
+                <div class="artifact"><b>Brand identity</b><span>Color language, anonymity, content pillars, and visual rules.</span></div>
+                <div class="artifact"><b>Release system</b><span>Monthly cadence, waterfall thinking, and per-song promo rhythm.</span></div>
+                <div class="artifact"><b>Paid ads rules</b><span>Ads introduced only after organic signal, then scaled cautiously.</span></div>
+                <div class="artifact"><b>Analytics loop</b><span>Read reach, clicks, streams, saves, playlists, and follows before adjusting spend.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title">
+            <h2>Results</h2>
+            <p>Each result is paired with the source dashboard view used to verify it.</p>
+          </div>
+        </div>
+
+        <div class="results-lead">
+          <div>
+            <p class="big-number">+13,169%</p>
+            <p class="big-number-copy">Spotify's own dashboard recorded +13,169% monthly-listener growth - from ~29 to ~3,800 listeners - over the campaign window, with the steepest climb compressed into roughly 30 days.</p>
+            <div class="claim-grid">
+              <div class="claim">
+                <b>6.4K</b>
+                <span>Streams in the period.</span>
+              </div>
+              <div class="claim">
+                <b>72</b>
+                <span>Saves.</span>
+              </div>
+              <div class="claim">
+                <b>233</b>
+                <span>Playlist adds.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="proof-card">
+            <div class="image-frame spotify-stats">
+              <a class="proof-link" href="case-study-assets/spotify-stats-card.png" target="_blank" rel="noopener" aria-label="Open full-size Spotify stats card">
+                <img src="case-study-assets/spotify-stats-card.png" alt="Spotify stats card showing listeners, streams, saves, playlist adds and followers" loading="lazy" decoding="async">
+              </a>
+            </div>
+            <p class="caption">Spotify for Artists · Feb 1-Apr 15, 2026 · +13,169% monthly-listener growth. <a class="open-full" href="case-study-assets/spotify-stats-card.png" target="_blank" rel="noopener">Open full-size</a></p>
+          </div>
+        </div>
+
+        <div class="results-proof">
+          <div class="proof-section-title">
+            <h3>Spotify proof</h3>
+            <p>Growth curve and released catalog views used to validate listener movement and track-level traction.</p>
+          </div>
+
+          <div class="proof-grid">
+            <div class="proof-card">
+              <div class="image-frame spotify-curve">
+                <a class="proof-link" href="case-study-assets/spotify-growth-curve.png" target="_blank" rel="noopener" aria-label="Open full-size Spotify audience growth curve">
+                  <img src="case-study-assets/spotify-growth-curve.png" alt="Spotify audience growth curve" loading="lazy" decoding="async">
+                </a>
+              </div>
+              <p class="caption">Monthly-listener trajectory: near-zero baseline to a late-campaign peak. <a class="open-full" href="case-study-assets/spotify-growth-curve.png" target="_blank" rel="noopener">Open full-size</a></p>
+            </div>
+
+            <div class="proof-card">
+              <div class="image-frame spotify-songs">
+                <a class="proof-link" href="case-study-assets/spotify-songs-table.png" target="_blank" rel="noopener" aria-label="Open full-size Spotify songs table">
+                  <img src="case-study-assets/spotify-songs-table.png" alt="Spotify songs table" loading="lazy" decoding="async">
+                </a>
+              </div>
+              <p class="caption">Released catalog - lead track "Lie To Me" at 7,128 streams. <a class="open-full" href="case-study-assets/spotify-songs-table.png" target="_blank" rel="noopener">Open full-size</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-proof">
+          <div class="proof-section-title">
+            <h3>Social lift</h3>
+            <p>Top-level social outcomes, then the TikTok Studio view behind the 65K-view proof point.</p>
+          </div>
+
+          <div class="claim-grid">
+            <div class="claim">
+              <b>3,848</b>
+              <span>Spotify monthly listeners (peak · Feb-Apr 2026).</span>
+            </div>
+            <div class="claim">
+              <b>65K / +10,995%</b>
+              <span>TikTok video views over the campaign.</span>
+            </div>
+            <div class="claim">
+              <b>527 / +388%</b>
+              <span>Instagram follower growth.</span>
+            </div>
+          </div>
+
+          <div class="proof-grid wide">
+            <div class="proof-card">
+              <div class="image-frame tiktok-overview">
+                <a class="proof-link" href="case-study-assets/tiktok-overview.png" target="_blank" rel="noopener" aria-label="Open full-size TikTok Studio overview analytics screenshot">
+                  <img src="case-study-assets/tiktok-overview.png" alt="TikTok Studio overview analytics screenshot" loading="lazy" decoding="async">
+                </a>
+              </div>
+              <p class="caption">TikTok Studio · Jan 1-Apr 1, 2026 · 65K video views, 4.6K likes, top post 15K. <a class="open-full" href="case-study-assets/tiktok-overview.png" target="_blank" rel="noopener">Open full-size</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="learning">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title">
+            <h2>What I Learned</h2>
+            <p>The breakthrough came from diagnosing the conversion gap, then moving budget and effort toward the channel that actually changed streaming behavior.</p>
+          </div>
+        </div>
+
+        <div class="learning-layout">
+          <div>
+            <p class="insight-lead">The problem was not reach. It was streaming conversion.</p>
+          </div>
+          <div>
+            <p class="diagnosis-copy">The campaign generated healthy social and paid-media signals: Instagram reached 12,703 accounts, 95.5% of them non-followers; TikTok generated 65K video views and 4.6K likes from Jan 1-Apr 1; Meta paid content reached 11,336 accounts and produced 341 link clicks. But that attention was not converting into streaming growth at the same rate. I identified the gap, treated paid social as a familiarity layer, and shifted the growth push toward playlist pitching and placement quality.</p>
+
+            <div class="signal-strip">
+              <div class="signal">
+                <b>11,336 -> 341 -> 75</b>
+                <span>Meta reach to clicks to follows.</span>
+              </div>
+              <div class="signal">
+                <b>65K</b>
+                <span>TikTok video views, Jan 1-Apr 1.</span>
+              </div>
+              <div class="signal">
+                <b>73.2%</b>
+                <span>TikTok traffic from For You discovery.</span>
+              </div>
+            </div>
+
+            <div class="pivot-panel">
+              <h3>The pivot that moved Spotify</h3>
+              <p>Playlist pitching became the practical conversion layer. SubmitHub produced 8 approvals/shared placements as the vetted tier, while Playlist Grow added broader listener-playlist volume. The result was a late-March to April streaming lift, with 20+ listener-playlist placements and two playlists each driving 1,000+ listeners.</p>
+
+              <div class="playlist-table">
+                <div class="playlist-row">
+                  <b>POP EN INGLÉS 2026</b>
+                  <span>2,007 listeners</span>
+                  <span>2,843 streams</span>
+                </div>
+                <div class="playlist-row">
+                  <b>Hair-salon playlist</b>
+                  <span>1,031 listeners</span>
+                  <span>2,706 streams</span>
+                </div>
+                <div class="playlist-row">
+                  <b>SubmitHub quality tier</b>
+                  <span>8 approvals</span>
+                  <span>shared placements</span>
+                </div>
+                <div class="playlist-row">
+                  <b>Media extensions</b>
+                  <span>2+ YouTube lists</span>
+                  <span>Latin American blog</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="refinement">
+              <h3>Refinement going forward</h3>
+              <p>The monthly-listener peak was a campaign-driven spike that receded as paid spend wound down, which is normal for a rolling 28-day metric. The next system should keep paid social as a reach and familiarity layer, then reserve more budget for playlist placement quality, retention, save behavior, and post-click streaming conversion.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="learning-proof">
+          <div class="proof-section-title">
+            <h3>Proof after the pivot</h3>
+            <p>Audience reach was real; the lesson was where that reach converted into streaming behavior.</p>
+          </div>
+
+          <div class="proof-grid">
+            <div class="proof-card">
+              <div class="image-frame instagram-proof">
+                <a class="proof-link" href="case-study-assets/instagram-views-reach.jpg" target="_blank" rel="noopener" aria-label="Open full-size Instagram views and reach screenshot">
+                  <img src="case-study-assets/instagram-views-reach.jpg" alt="Instagram views and reach screenshot" loading="lazy" decoding="async">
+                </a>
+              </div>
+              <p class="caption">Instagram: 17,449 views · 12,703 reached · 95.5% non-followers. <a class="open-full" href="case-study-assets/instagram-views-reach.jpg" target="_blank" rel="noopener">Open full-size</a></p>
+            </div>
+
+            <div class="proof-card">
+              <div class="image-frame tiktok-posts">
+                <a class="proof-link" href="case-study-assets/tiktok-posts.png" target="_blank" rel="noopener" aria-label="Open full-size TikTok Studio post-level analytics screenshot">
+                  <img src="case-study-assets/tiktok-posts.png" alt="TikTok Studio post-level analytics screenshot" loading="lazy" decoding="async">
+                </a>
+              </div>
+              <p class="caption">Post-level proof · top post 15K views / 1,250 likes; multiple posts 2K-6K. <a class="open-full" href="case-study-assets/tiktok-posts.png" target="_blank" rel="noopener">Open full-size</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Corbin Hoats · Content &amp; Marketing Operator</span>
+      <span><a href="mailto:corbinshoatsllc@gmail.com">corbinshoatsllc@gmail.com</a> · <a href="https://www.linkedin.com/in/corbinshoatsllc123">linkedin.com/in/corbinshoatsllc123</a></span>
+    </div>
+  </footer>
+</body>
+</html>
